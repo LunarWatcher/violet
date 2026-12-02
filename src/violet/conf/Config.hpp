@@ -53,8 +53,6 @@ private:
     ConfigFileData confFileData;
 
     EnvConfig env = {};
-
-    std::optional<std::filesystem::path> themeDir = std::nullopt;
 public:
     Config() = default;
     Config(const ConfigFileData& config);
@@ -94,7 +92,7 @@ public:
     const std::string& getTimezone() const;
 
     const std::optional<std::string>& getTheme() const;
-    const std::optional<std::filesystem::path>& getThemeRoot() const;
+    std::optional<std::filesystem::path> getThemeRoot() const;
 
     const std::vector<std::string>& getExcludes() const;
 

@@ -48,7 +48,7 @@ std::optional<std::filesystem::path> FileManager::resolveTemplate(const std::str
         // std::cout << file << std::endl;
 
         paths.push_back(root / "_templates" / type);
-        const auto& themeRoot = cfg.getThemeRoot();
+        auto themeRoot = cfg.getThemeRoot();
         if (themeRoot) {
             paths.push_back(*themeRoot / "_templates" / type);
         }
@@ -93,7 +93,7 @@ std::optional<std::filesystem::path> FileManager::resolvePartial(
         return p;
     }
 
-    const auto& themeRoot = cfg.getThemeRoot();
+    auto themeRoot = cfg.getThemeRoot();
     if (themeRoot) {
         if (auto p = *themeRoot / "_partials" / fn;
             std::filesystem::is_regular_file(p)

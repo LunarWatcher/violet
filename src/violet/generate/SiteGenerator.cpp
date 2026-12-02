@@ -44,8 +44,7 @@ SiteGenerator::SiteGenerator(
     buildMeta(
         this->cfg
     )
-{
-}
+{}
 
 std::filesystem::path SiteGenerator::resolvePagination(
     const std::filesystem::path& contentRoot,
@@ -284,7 +283,7 @@ std::optional<bool> SiteGenerator::processFileIfFrontmatterIsPresent(
     // this means the file is not readable. copyRaw will throw in this case.
     // Other files can also trigger the same error, but we shamelessly ignore those for now.
     if (!in) {
-        minilog::warn("Failed to open {} for a frontmatter check", location.string());
+        minilog::error("Failed to open {} for a frontmatter check", location.string());
         return false;
     }
 
@@ -422,7 +421,7 @@ void SiteGenerator::resetCaches() {
 }
 
 bool SiteGenerator::copyThemeFiles() {
-    const auto& themeRoot = cfg.getThemeRoot();
+    auto themeRoot = cfg.getThemeRoot();
     if (!themeRoot) {
         minilog::info("No theme set, so no theme files to copy.");
         return true;

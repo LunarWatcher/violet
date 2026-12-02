@@ -79,17 +79,6 @@ void Config::setPrefix(const std::string& newPrefix) {
 
     confFileData.raw["prefix"] = confFileData.prefix;
 
-    auto theme = getTheme();
-    if (theme) {
-        // TODO: error `stc::executablePath` should probably be cached statically to better support rebuilds
-        if ((*theme)[0] == '_') {
-            themeDir = std::filesystem::path(
-                stc::executablePath()
-            ).parent_path() / "../share/violet/themes" / *theme;
-        } else {
-            themeDir = root() / "_themes" / *theme;
-        }
-    }
 }
 
 bool Config::allowLegacyInjaExtensions() const {
@@ -123,8 +112,20 @@ const std::string& Config::getTimezone() const {
 const std::optional<std::string>& Config::getTheme() const {
     return confFileData.theme;
 }
-const std::optional<std::filesystem::path>& Config::getThemeRoot() const {
-    return themeDir;
+std::optional<std::filesystem::path> Config::getThemeRoot() const {
+    auto theme = getTheme();
+    if (theme) {
+        // TODO: error `stc::executablePath` should probably be cached statically to better support rebuilds
+        if ((*theme)[0] == '_') {
+            return std::filesystem::path(
+                stc::executablePath()
+            ).parent_path() / "../share/violet/themes" / *theme;
+        } else {
+            return root() / "_themes" / *theme;
+        }
+    } else {
+        return std::nullopt;
+    }
 }
 
 const std::vector<std::string>& Config::getExcludes() const {
