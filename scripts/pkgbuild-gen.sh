@@ -11,4 +11,5 @@ export RELEASE=${1:-1}
 # export CHECKSUM=$(sha256sum /tmp/violet-$VERSION.tar.gz | awk '{print $1}')
 # echo "Checksum resolved to $CHECKSUM"
 
+cd "$(git rev-parse --show-toplevel)"
 cat PKGBUILD | envsubst '$VERSION,$RELEASE' > PKGBUILD-dist
