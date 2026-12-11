@@ -22,7 +22,17 @@ This repo is primarily hosted on [Codeberg](https://codeberg.org/LunarWatcher/vi
 
 #### Update the changelog
 
-Add whatever changes you made to `docs/CHANGELOG.md`. There's no exact science to what to write there, but note that it is meant to communicate changes to users.
+Add whatever changes you made to `docs/changelogs/unreleased.md`. The contents of this file are moved to an appropriately versioned file when the changes are released.
+
+There's no exact science to what to write in the changelog, but note that it is meant to communicate changes to the users. If you want some inspiration, take a look at some of the other changelogs. The general structure in terms of headers used across most changelogs is:
+
+* Migration guide (if and only if the version has breaking or very recommended changes)
+* Added
+* Changed
+* Fixed
+* Removed
+
+If you want to know more about the technical details for the changelog setup, see the [docs for the default theme](https://lunarwatcher.codeberg.page/violet/themes/default.html#changelogs).
 
 ## Development setup
 

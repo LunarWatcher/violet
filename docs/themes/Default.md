@@ -71,9 +71,20 @@ RSS feeds are not part of the default theme, nor is linking to the RSS feed from
 
 ## Changelogs
 
-There's support for changelogs via `"type": "changelog"`. Both a default list and a default page is provided.
+There's support for changelogs via `"type": "changelog"`. Both a default list and a default page layout is provided.
 
 The changelog must be its own folder, as each version is its own file. The file name must correspond to the git tag for the release. If you ignore this, the `title` must still correspond to the git tag for the release. The title is reused with the `release-url` data property, essentially `{{ site.data.release-url}}/{{ page.title }}`, provided `site.data.release-url` is defined.
 
-Pre-release changelogs can be hidden from the list with the standard `hidden` attribute in frontmatter.
+### Used properties
 
+```jsonc
+{
+    "type": "changelog",
+    // Omit the date to mark a version as unreleased
+    "date": "2026-12-12"
+}
+```
+
+Note that `title` is unspecified, and should generally match the tag, for reasons described in the introduction to the changelog type. Version subtitles are currently unsupported, but may be added in the future if desired.
+
+To fully hide a changelog, use the standard `"hidden": true` property.
