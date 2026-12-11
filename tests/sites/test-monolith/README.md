@@ -1,6 +1,9 @@
 ---
 {
-    "title": "Test monolith root README"
+  "title": "Test monolith root README",
+  "data": {
+    "test": "rawrr :3"
+  }
 }
 ---
 # Test monolith

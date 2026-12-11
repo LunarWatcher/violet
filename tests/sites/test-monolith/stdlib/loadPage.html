@@ -1,0 +1,7 @@
+---
+---
+[[violet-test(loadpage-abs):||{{ loadPage("/README.md") }}||]]
+[[violet-test(loadpage-rel):||{{ loadPage("../README.md") }}||]]
+{% set p = loadPage("/README.md") %}
+
+[[violet-test(loadpage-test):||{{ p.data.test }}||]]

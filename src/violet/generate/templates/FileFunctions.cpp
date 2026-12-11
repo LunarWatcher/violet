@@ -17,6 +17,7 @@
 #include "violet/transitional/JsonToDataObject.hpp"
 #include "violet/util/ErrorHandling.hpp"
 #include <filesystem>
+#include <print>
 
 namespace violet {
 
@@ -483,6 +484,9 @@ iris::DataObject FileFunctions::loadPage(iris::Arguments& args, RenderContext* c
     if (!isAbsPath) {
         path /= ctx->fm.internalPath;
     }
+    if (std::filesystem::is_regular_file(path)) {
+        path = path.parent_path();
+    }
 
     path = std::filesystem::weakly_canonical(
         path / (
@@ -491,13 +495,25 @@ iris::DataObject FileFunctions::loadPage(iris::Arguments& args, RenderContext* c
             )
         );
 
-    if (!std::filesystem::is_regular_file(path)
+
+    if (!std::filesystem::exists(path)) {
+        throw iris::CallbackError(
+            std::format("{} does not exist", pageUrl)
+        );
+    } else if (
+        !std::filesystem::is_regular_file(path)
         || (
             path.extension() != ".md"
             && path.extension() != ".html"
+        )
+    ) {
+        throw iris::CallbackError(
+            std::format(
+                "loadPage argument must be a markdown or html file. Received: {} (translated: {})",
+                pageUrl,
+                path.string()
             )
-        ) {
-        throw iris::CallbackError("loadPage argument must be a markdown or html file. Received: " + pageUrl);
+        );
     }
 
     Frontmatter fm;
@@ -505,12 +521,12 @@ iris::DataObject FileFunctions::loadPage(iris::Arguments& args, RenderContext* c
     auto filePath = std::filesystem::relative(
         path,
         man.cfg.root()
-        );
+    );
 
     try {
         auto& metadata = man.metaCache.loadMetadata(
             filePath
-            );
+        );
         if (!metadata.frontmatter.isAsset) {
             fm = metadata.frontmatter;
         }
@@ -519,14 +535,14 @@ iris::DataObject FileFunctions::loadPage(iris::Arguments& args, RenderContext* c
             "Failed to parse frontmatter JSON in {}: {}",
             filePath.string(),
             e.what()
-            );
+        );
         throw iris::CallbackError(
             std::format(
                 "Template API error: a nested frontmatter deserialization occurred in {}: {}",
                 filePath.string(),
                 e.what()
-                )
-            );
+            )
+        );
     }
     return fm;
 }

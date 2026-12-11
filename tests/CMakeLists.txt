@@ -19,6 +19,7 @@ add_executable(tests
     src/integration/monolith/JsonLoadingTests.cpp
     src/integration/monolith/ListPagesPaginatedTests.cpp
     src/integration/monolith/ListPagesTests.cpp
+    src/integration/monolith/LoadPageTests.cpp
     src/integration/monolith/PathRenderTests.cpp
     src/integration/monolith/ThemeAssetsWithTemplatesTests.cpp
     src/integration/monolith/TreePagesTests.cpp
