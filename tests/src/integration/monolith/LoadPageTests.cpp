@@ -21,7 +21,7 @@ TEST_CASE_PERSISTENT_FIXTURE(
     );
 
     REQUIRE(data.at("loadpage-abs").contains("\"test\":\"rawrr :3\""));
-    
+
     REQUIRE(
         data.at("loadpage-test")
         ==

@@ -17,7 +17,6 @@
 #include "violet/transitional/JsonToDataObject.hpp"
 #include "violet/util/ErrorHandling.hpp"
 #include <filesystem>
-#include <print>
 
 namespace violet {
 
@@ -122,19 +121,12 @@ iris::DataObject FileFunctions::listPages(iris::Arguments& args, RenderContext* 
         if (opt) {
             sortMethod = *opt;
         } else {
+            [[unlikely]]
             throw iris::CallbackError(
                 "listPages got invalid sort method: make sure you use the constants in violet.sort"
             );
         }
     }
-
-    if (scope.contains("..")) {
-        [[unlikely]]
-        throw iris::CallbackError(
-            "listPages does not accept paths that recurse upwards"
-        );
-    }
-
 
     violet::path p = scope.starts_with('/') ? "/" : ctx->fm.internalPath.parent_path();
     p.join(scope);
@@ -229,13 +221,6 @@ iris::DataObject FileFunctions::treePages(iris::Arguments& args, RenderContext* 
                 "treePages got invalid leafSortMethod: make sure you use the constants in violet.sort"
             );
         }
-    }
-
-    if (scope.contains("..")) {
-        [[unlikely]]
-        throw iris::CallbackError(
-            "treePages does not accept paths that recurse upwards"
-        );
     }
 
     violet::path p = scope.starts_with('/') ? "/" : ctx->fm.internalPath.parent_path();

@@ -18,3 +18,38 @@ TEST_CASE_PERSISTENT_FIXTURE(
         );
     }
 }
+
+TEST_CASE_PERSISTENT_FIXTURE(
+    (tests::TestSiteFixture<tests::SiteVariant::TestMonolith, true>),
+    "Verify listPages path handling"
+) {
+    auto data = getDebug("stdlib/listPages-up.html");
+
+    REQUIRE(data.size() == 3);
+
+    REQUIRE(
+        data.at("listPages-abs")
+        ==
+        data.at("listPages-rel")
+    );
+    REQUIRE(
+        data.at("listPages-abs")
+        ==
+        data.at("listPages-rel-abusive")
+    );
+
+    REQUIRE(
+        data.at("listPages-abs").contains(R"("title":"Static tree for listPages tests")")
+    );
+    const std::string titleStr = "\"title\":\"";
+    auto str = data.at("listPages-abs");
+    size_t pos = 0;
+    size_t count = 0;
+    while ((pos = str.find(titleStr, pos )) != std::string::npos) {
+        ++count;
+        pos += titleStr.length();
+    }
+
+    INFO(str);
+    REQUIRE(count == 1);
+}
