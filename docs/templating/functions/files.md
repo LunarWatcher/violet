@@ -55,7 +55,7 @@ A location relative to the provided `object`. For example:
 
 Defaults to `violet.sort.by_title`.
 
-Must be set to one of the values in the global variable `violet.sort`. See [the spec for the global `violet` variable](/schemas/violet.md#violetsort-enum-constants). 
+Must be set to one of the values in the global variable `violet.sort`. See [the spec for the global `violet` variable](/schemas/violet.md#violetsort-enum-constants).
 
 ## `treePages(location[, sortMethod[, leafSortMethod]])`
 
@@ -101,7 +101,7 @@ Defaults to `violet.sort.by_title`.
 
 This defines the sort method for the pages. If `leafSortMethod` is also supplied, this specifies how to sort the group nodes (folders).
 
-Must be set to one of the values in the global variable `violet.sort`. See [the spec for the global `violet` variable](/schemas/violet.md#violetsort-enum-constants). 
+Must be set to one of the values in the global variable `violet.sort`. See [the spec for the global `violet` variable](/schemas/violet.md#violetsort-enum-constants).
 
 **Note:** The data objects for pages and folders are separated in the data object, so no sorting method allows interchangeably mixing folder trees and individual files.
 
@@ -111,7 +111,7 @@ Defaults to `sortMethod`.
 
 This sort method specifies how to sort the leaf items, i.e. non-README files.
 
-Must be set to one of the values in the global variable `violet.sort`. See [the spec for the global `violet` variable](/schemas/violet.md#violetsort-enum-constants). 
+Must be set to one of the values in the global variable `violet.sort`. See [the spec for the global `violet` variable](/schemas/violet.md#violetsort-enum-constants).
 
 ## `listPagesByTaxonomy(taxonomy, value)`
 
@@ -163,7 +163,7 @@ Standard practice in URLs is to chain it with `abspath()`
 
 ## `listPagesPaginated(location, sortMethod[, pageSize[, pageNumber]])`
 
-Equivalent to `listPages`, but returns up to `pageSize` entries at page `pageNumber`, as determined by the `sortMethod`. 
+Equivalent to `listPages`, but returns up to `pageSize` entries at page `pageNumber`, as determined by the `sortMethod`.
 
 Returns an empty list if `pageNumber` exceeds the number of available pages.
 
@@ -184,6 +184,27 @@ The size of each page. Default value: 50
 #### `pageNumber`
 
 The page number to load. Default value: 1
+
+## `loadPage(filename_or_path)`
+
+This function is used to load the frontmatter `page` object from a different file. It can be useful if you need to refer to a different page's metadata.
+
+Example use:
+
+```jinja
+{% set post = loadPage("/pages/some_page.md") %}
+
+<h3> <a href="{{ abspath( post.url ) }}">{{ post.title }}</a> </h3>
+<p>{{ post.summary }}</p>
+```
+
+#### `filename_or_path`
+
+A path to the file.
+
+* If the path is absolute: the path is relative to the site root (the folder containing `violet.json`)
+* If relative: the path is relative to the page being rendered
+
 
 ## `loadJson(filename_or_path)`
 
@@ -239,5 +260,3 @@ When true, `path` is additionally URL escaped and potentially altered outright w
 
 * `some folder/Some file.md` -\> `some%20folder/some-file.html`
 * `some folder/Some file.png` -\> `some%20folder/Some%20file.png`
-
-

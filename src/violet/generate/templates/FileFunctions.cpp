@@ -39,6 +39,9 @@ FileFunctions::FileFunctions(IrisManager& man) : man(man) {
     man.getEnv().add_callback("loadJson", 1, [this](auto& args, void* udata) {
         return loadJson(args, (RenderContext*) udata);
     });
+    man.getEnv().add_callback("loadPage", 1, [this](auto& args, void* udata) {
+        return loadPage(args, (RenderContext*) udata);
+    });
     man.getEnv().add_callback("abspath", [this](auto& args, void* udata) {
         return abspath(args, (RenderContext*) udata);
     });
@@ -468,6 +471,64 @@ iris::DataObject FileFunctions::listPagesPaginated(iris::Arguments& args, Render
     }
 
     return out;
+}
+
+iris::DataObject FileFunctions::loadPage(iris::Arguments& args, RenderContext* ctx) {
+    auto pageUrl = args.at(0)->get<iris::String>();
+
+    // TODO: error handling
+    bool isAbsPath = pageUrl.starts_with('/');
+
+    auto path = man.cfg.root();
+    if (!isAbsPath) {
+        path /= ctx->fm.internalPath;
+    }
+
+    path = std::filesystem::weakly_canonical(
+        path / (
+            // I hate all path implementations and I desperately need to write my own rather than deal with this shit
+            isAbsPath ? pageUrl.substr(1) : pageUrl
+            )
+        );
+
+    if (!std::filesystem::is_regular_file(path)
+        || (
+            path.extension() != ".md"
+            && path.extension() != ".html"
+            )
+        ) {
+        throw iris::CallbackError("loadPage argument must be a markdown or html file. Received: " + pageUrl);
+    }
+
+    Frontmatter fm;
+
+    auto filePath = std::filesystem::relative(
+        path,
+        man.cfg.root()
+        );
+
+    try {
+        auto& metadata = man.metaCache.loadMetadata(
+            filePath
+            );
+        if (!metadata.frontmatter.isAsset) {
+            fm = metadata.frontmatter;
+        }
+    } catch (const nlohmann::json::exception& e) {
+        minilog::error(
+            "Failed to parse frontmatter JSON in {}: {}",
+            filePath.string(),
+            e.what()
+            );
+        throw iris::CallbackError(
+            std::format(
+                "Template API error: a nested frontmatter deserialization occurred in {}: {}",
+                filePath.string(),
+                e.what()
+                )
+            );
+    }
+    return fm;
 }
 
 iris::DataObject FileFunctions::loadJson(iris::Arguments& args, RenderContext* ctx) {
