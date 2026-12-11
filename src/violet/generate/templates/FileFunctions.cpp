@@ -135,24 +135,10 @@ iris::DataObject FileFunctions::listPages(iris::Arguments& args, RenderContext* 
         );
     }
 
-    // TODO: error handling
-    bool isAbsPath = scope.starts_with('/');
 
-    auto path = man.cfg.root();
-    if (!isAbsPath) {
-        path /= ctx->fm.internalPath;
-    }
-
-    if (std::filesystem::is_regular_file(path)) {
-        path = path.parent_path();
-    }
-
-    path = std::filesystem::weakly_canonical(
-        path / (
-            // I hate all path implementations and I desperately need to write my own rather than deal with this shit
-            isAbsPath ? scope.substr(1) : scope
-        )
-    );
+    violet::path p = scope.starts_with('/') ? "/" : ctx->fm.internalPath.parent_path();
+    p.join(scope);
+    auto path = p.as_fs_path(man.cfg.root());
 
     SingleSortCacheKey cacheKey {
         sortMethod,
@@ -252,24 +238,9 @@ iris::DataObject FileFunctions::treePages(iris::Arguments& args, RenderContext* 
         );
     }
 
-    bool isAbsPath = scope.starts_with('/');
-
-    // TODO: error handling
-    auto path = man.cfg.root();
-    if (!isAbsPath) {
-        path /= ctx->fm.internalPath;
-    }
-
-    if (std::filesystem::is_regular_file(path)) {
-        path = path.parent_path();
-    }
-
-    path = std::filesystem::weakly_canonical(
-        path / (
-            // I hate all path implementations and I desperately need to write my own rather than deal with this shit
-            isAbsPath ? scope.substr(1) : scope
-        )
-    );
+    violet::path p = scope.starts_with('/') ? "/" : ctx->fm.internalPath.parent_path();
+    p.join(scope);
+    auto path = p.as_fs_path(man.cfg.root());
 
     DualSortCacheKey cacheKey {
         leafSortMethod,
@@ -284,7 +255,7 @@ iris::DataObject FileFunctions::treePages(iris::Arguments& args, RenderContext* 
 
     TreePagesData root;
 
-    if (std::filesystem::weakly_canonical(man.cfg.root()) != path) {
+    if (path != std::filesystem::weakly_canonical(man.cfg.root())) {
         root.folder_name = path.filename();
     }
 
@@ -477,24 +448,9 @@ iris::DataObject FileFunctions::listPagesPaginated(iris::Arguments& args, Render
 iris::DataObject FileFunctions::loadPage(iris::Arguments& args, RenderContext* ctx) {
     auto pageUrl = args.at(0)->get<iris::String>();
 
-    // TODO: error handling
-    bool isAbsPath = pageUrl.starts_with('/');
-
-    auto path = man.cfg.root();
-    if (!isAbsPath) {
-        path /= ctx->fm.internalPath;
-    }
-    if (std::filesystem::is_regular_file(path)) {
-        path = path.parent_path();
-    }
-
-    path = std::filesystem::weakly_canonical(
-        path / (
-            // I hate all path implementations and I desperately need to write my own rather than deal with this shit
-            isAbsPath ? pageUrl.substr(1) : pageUrl
-            )
-        );
-
+    violet::path p = pageUrl.starts_with('/') ? "/" : ctx->fm.internalPath.parent_path();
+    p.join(pageUrl);
+    auto path = p.as_fs_path(man.cfg.root());
 
     if (!std::filesystem::exists(path)) {
         throw iris::CallbackError(
@@ -549,36 +505,10 @@ iris::DataObject FileFunctions::loadPage(iris::Arguments& args, RenderContext* c
 
 iris::DataObject FileFunctions::loadJson(iris::Arguments& args, RenderContext* ctx) {
     std::string fn = args.at(0)->get<iris::String>();
-    auto& fm = ctx->fm;
 
-    std::filesystem::path p;
-    if (fn.starts_with('/')) {
-        if (fn.starts_with("//")) {
-            throw iris::CallbackError("Absolute paths cannot start with two slashes!");
-        }
-        p = this->man.cfg.root() / fn.substr(1);
-    } else {
-        p = violet::path(fm.internalPath).as_fs_path(this->man.cfg.root());
-        if (!std::filesystem::is_directory(p)) {
-            p = p.parent_path();
-        }
-        p /= fn;
-    }
-
-    // This feels bad, but it should work.
-    // Should probably turn this into a standard function somewhere
-    p = std::filesystem::weakly_canonical(p);
-    if (!p.string().starts_with(
-            this->man.cfg.root().string()
-    )) {
-        minilog::error(
-            "loadJson found possible root escaping: fn = {}, resolved path = {}",
-            fn, p.string()
-        );
-        throw iris::CallbackError(
-           "loadJson found possible root escaping. See log messages."
-        );
-    }
+    violet::path path = fn.starts_with('/') ? "/" : ctx->fm.internalPath.parent_path();
+    path.join(fn);
+    auto p = path.as_fs_path(man.cfg.root());
 
     std::ifstream f(p);
     if (!f)  {

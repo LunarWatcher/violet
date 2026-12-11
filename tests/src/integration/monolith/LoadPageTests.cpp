@@ -7,13 +7,21 @@ TEST_CASE_PERSISTENT_FIXTURE(
     "Test loadPage path handling"
 ) {
     auto data = getDebug("stdlib/loadPage.html");
-    REQUIRE(data.size() == 3);
+    REQUIRE(data.size() == 4);
 
     REQUIRE(
         data.at("loadpage-abs")
         ==
         data.at("loadpage-rel")
     );
+    REQUIRE(
+        data.at("loadpage-abs")
+        ==
+        data.at("loadpage-rel-abusive")
+    );
+
+    REQUIRE(data.at("loadpage-abs").contains("\"test\":\"rawrr :3\""));
+    
     REQUIRE(
         data.at("loadpage-test")
         ==
