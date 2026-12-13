@@ -80,7 +80,7 @@ FetchContent_Declare(json
 )
 FetchContent_Declare(iris
     GIT_REPOSITORY https://codeberg.org/LunarWatcher/iris
-    GIT_TAG v0.4.0
+    GIT_TAG v0.4.1
 )
 FetchContent_MakeAvailable(
     stc
