@@ -143,7 +143,7 @@ if (VIOLET_CLANG_TIDY)
 
         set (CLANG_TIDY_PROPS "${CLANG_TIDY_PROPS};-warnings-as-errors=*")
     endif()
-    
+
     set_target_properties(violetsrc PROPERTIES
             CXX_CLANG_TIDY "${CLANG_TIDY_PROPS}"
     )
