@@ -21,6 +21,7 @@
 namespace violet {
 
 FileFunctions::FileFunctions(IrisManager& man) : man(man) {
+    // Sortable functions
     man.getEnv().add_callback("listPages", [this](iris::Arguments& args, void* udata) {
         return listPages(args, (RenderContext*) udata);
     });
@@ -30,6 +31,8 @@ FileFunctions::FileFunctions(IrisManager& man) : man(man) {
     man.getEnv().add_callback("treePages", [this](iris::Arguments& args, void* udata) {
         return treePages(args, (RenderContext*) udata);
     });
+
+    // Non-sortable functions
     man.getEnv().add_callback("paginatedUrl", 2, [this](iris::Arguments& args) {
         return paginatedUrl(args);
     });

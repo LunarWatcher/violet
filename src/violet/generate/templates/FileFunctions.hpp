@@ -41,6 +41,8 @@ class FileFunctions {
 private:
     IrisManager& man;
 
+    // TODO: the conversion itself likely doesn't incur all that much overhead. Maybe it's better for memory use to
+    // store pointers to the frontmatter objects?
     std::map<DualSortCacheKey, iris::DataObject> treePagesCache;
     std::map<SingleSortCacheKey, iris::DataObject> listPagesCache;
 public:

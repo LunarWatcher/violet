@@ -7,6 +7,30 @@
 
 {{ page.table_of_contents }}
 
+## Sort methods
+
+This section describes the sort functions used to describe arbitrary sort methods. 
+
+### Base syntax
+
+Simply passing `"field_name"` (or one of the `violet.sort.*` constants) to any method requiring a sort method invokes default sort of that field.
+
+The `violet.sort.*` constants may also correspond to non-standard default sorts, for example in how `by_last_modified_date` first sorts by `last_modified` and then by `date`, even though it technically only corresponds to one field.
+
+### Extended syntax
+
+`base syntax | ModifyingFunction`
+
+Where `base syntax` is either a string or one of the `violet.sort.*` constants, and `ModifyingFunctions` is one of the functions described in this section.
+
+In iris, the `|` syntax is syntactic sugar for invoking a function. The functions used for assembling a sort method are described in the next section.
+
+### Functions
+
+#### `SortDirAsc`
+
+#### `SortDirDesc`
+
 ## `render(frontmatterRef)`
 
 *Added in 0.9.0*
