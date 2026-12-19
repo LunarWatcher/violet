@@ -2,17 +2,12 @@
 
 #include "iris/data/DataObject.hpp"
 #include "iris/data/DataPointer.hpp"
+#include "violet/conf/Frontmatter.hpp"
 #include "violet/generate/templates/ext/SafeCastEnum.hpp"
+#include <compare>
+#include <functional>
 
 namespace violet {
-
-enum class SortMethod {
-    Start, // Special: used for range checks. Will disappear after C++26. DO NOT EXPOSE!
-    ByCreationDate,
-    ByLastModifiedDate,
-    ByTitle,
-    End // Special: same as start. Will disappear after C++26. DO NOT EXPOSE!
-};
 
 enum class SortDirection {
     Start, // Special: used for range checks. Will disappear after C++26. DO NOT EXPOSE!
@@ -21,12 +16,13 @@ enum class SortDirection {
     End // Special: same as start. Will disappear after C++26. DO NOT EXPOSE!
 };
 
-// TODO: rename
 struct SortKey {
     iris::DataPointer key;
     SortDirection dir = SortDirection::Descending;
 
+    SortKey(const char* src) : SortKey(std::string(src)) {}
     SortKey(const std::string& src) : key(src) {}
+
     SortKey(const iris::DataObject& obj) :
         key(
             obj.at("key").get<iris::String>()
@@ -43,13 +39,32 @@ struct SortKey {
             })
             .value()
         ) {}
-    
+
     operator iris::DataObject() {
         iris::Object obj;
         obj["key"] = key.join();
         obj["dir"] = static_cast<int>(dir);
         return obj;
     }
+
+    // TODO: test to make sure this isn't ill-formed (should be doable with `.size()`, based on the exciting way the bad
+    // AoC Vec2 operator< fucked over the size but not the iterator)
+    std::strong_ordering operator<=>(const SortKey& other) const {
+        auto i = (this->key.path <=> other.key.path);
+        if (i == 0) {
+            i = (this->dir <=> other.dir);
+        }
+        return i;
+    }
 };
+
+std::function<bool(const Frontmatter& a, const Frontmatter& b)> synthesizeFrontmatterSort(
+    const std::vector<SortKey>& sortMethod
+) {
+    return [sortMethod](const Frontmatter& a, const Frontmatter& b) -> bool {
+
+        return a.internalPath < b.internalPath;
+    };
+}
 
 }

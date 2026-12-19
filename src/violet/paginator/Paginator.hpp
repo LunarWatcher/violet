@@ -76,7 +76,9 @@ public:
         FileManager& fileMan,
         MetadataCache& metaCache,
         const std::filesystem::path& prefix = ".",
-        SortMethod sortMethod = SortMethod::ByCreationDate
+        const std::vector<SortKey>& sortMethod = {
+            SortKey { "date" }
+        }
     );
 
     Paginator(
@@ -85,7 +87,9 @@ public:
         MetadataCache& metaCache,
         size_t pageSize,
         const std::filesystem::path& prefix = ".",
-        SortMethod sortMethod = SortMethod::ByCreationDate
+        const std::vector<SortKey>& sortMethod = {
+            SortKey { "date" }
+        }
     );
 
     iterator begin() { return iterator(*this, 0); }

@@ -8,10 +8,11 @@
 namespace violet {
 
 struct SingleSortCacheKey {
-    SortMethod method;
+    std::vector<SortKey> method;
     std::string resolvedScope;
 
-    std::strong_ordering operator<=>(const SingleSortCacheKey& other) const {
+    std::weak_ordering operator<=>(const SingleSortCacheKey& other) const {
+        // TODO: why is vector weak_ordering? Seems to cooperate fine with strong ordering but not the other way around
         auto i = (method <=> other.method);
         if (i == 0) {
             i = (resolvedScope <=> other.resolvedScope);
@@ -20,11 +21,11 @@ struct SingleSortCacheKey {
     }
 };
 struct DualSortCacheKey {
-    SortMethod leafMethod;
-    SortMethod nodeMethod;
+    std::vector<SortKey> leafMethod;
+    std::vector<SortKey> nodeMethod;
     std::string resolvedScope;
 
-    std::strong_ordering operator<=>(const DualSortCacheKey& other) const {
+    std::weak_ordering operator<=>(const DualSortCacheKey& other) const {
         auto i = (nodeMethod <=> other.nodeMethod);
         if (i == 0) {
             i = (leafMethod <=> other.leafMethod);
@@ -45,6 +46,8 @@ private:
     // store pointers to the frontmatter objects?
     std::map<DualSortCacheKey, iris::DataObject> treePagesCache;
     std::map<SingleSortCacheKey, iris::DataObject> listPagesCache;
+
+    std::vector<SortKey> decodeSortKey(const iris::DataObject& src);
 public:
     FileFunctions(IrisManager& man);
 

@@ -10,7 +10,7 @@ Paginator::Paginator(
     FileManager& fileMan,
     MetadataCache& metaCache,
     const std::filesystem::path& prefix,
-    SortMethod sortMethod
+    const std::vector<SortKey>& sortMethod
 ) : Paginator(
     pageFm.internalPath,
     fileMan,
@@ -26,7 +26,7 @@ Paginator::Paginator(
     MetadataCache& metaCache,
     size_t pageSize,
     const std::filesystem::path& prefix,
-    SortMethod sortMethod
+    const std::vector<SortKey>& sortMethod
 )
     : pageSize(pageSize),
       basePath(owningFilePath),
@@ -95,7 +95,9 @@ Paginator::Paginator(
     std::sort(
         fm.begin(),
         fm.end(),
-        sort::sortMethods.at(sortMethod)
+        synthesizeFrontmatterSort(
+            sortMethod
+        )
     );
 }
 

@@ -53,6 +53,36 @@ FileFunctions::FileFunctions(IrisManager& man) : man(man) {
     });
 }
 
+// TODO: this can probably be turned into a global
+std::vector<SortKey> FileFunctions::decodeSortKey(const iris::DataObject& src) {
+    if (src.is_string()) {
+        return {
+            SortKey(src.get<iris::String>())
+        };
+    } else if (src.is_array()) {
+        std::vector<SortKey> out;
+        auto old = src.get<iris::Array>();
+        std::transform(
+            old.begin(),
+            old.end(),
+            out.begin(),
+            [](const auto& dataObject) {
+                return SortKey(dataObject);
+            }
+        );
+        return out;
+    } else {
+        [[unlikely]]
+        throw iris::CallbackError(
+            std::format(
+                "Illegal type passed to sort key: expected string (name of an indexable column) or pipe syntax, "
+                "got {}",
+                src.type()
+            )
+        );
+    }
+}
+
 iris::DataObject FileFunctions::listPagesByTaxonomy(iris::Arguments& args) {
     auto& root = man.cfg.root();
     auto taxonomy = args.at(0)->get<iris::String>();
