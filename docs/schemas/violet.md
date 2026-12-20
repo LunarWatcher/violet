@@ -26,9 +26,9 @@ Shorthand for the ISO 8601 format string (`"%FT%H:%M:%OS%Oz"`), for use with `fo
 
 ## `violet.sort` (enum constants)
 
-`violet.sort` contains keys referring to sorting methods. Its use is optional as of violet 0.22.0, but was mandatory prior to this version. 
+`violet.sort` contains keys referring to sorting methods. Its use is optional as of violet 0.23.0, but was mandatory prior to this version. 
 
-As of violet 0.22.0, these are string values that correspond to builtin fields.
+As of violet 0.23.0, these are string values that correspond to builtin fields.
 
 ### `violet.sort.by_creation_date`
 
