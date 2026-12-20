@@ -43,7 +43,6 @@ set(VIOLET_SRCS
     violet/init/InitModule.cpp
 
     violet/paginator/Paginator.cpp
-    violet/paginator/SortPredicates.cpp
 
     violet/parsing/DateTimeParsing.cpp
     violet/parsing/Escaping.cpp
@@ -100,7 +99,6 @@ set(VIOLET_HDRS
     violet/init/InitModule.hpp
 
     violet/paginator/Paginator.hpp
-    violet/paginator/SortPredicates.hpp
 
     violet/parsing/DateTimeParsing.hpp
     violet/parsing/Escaping.hpp

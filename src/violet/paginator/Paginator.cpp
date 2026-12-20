@@ -1,7 +1,6 @@
 #include "Paginator.hpp"
 #include "violet/generate/FileManager.hpp"
 #include "violet/generate/cache/MetadataCache.hpp"
-#include "violet/paginator/SortPredicates.hpp"
 
 namespace violet {
 
