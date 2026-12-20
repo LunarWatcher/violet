@@ -26,18 +26,22 @@ Shorthand for the ISO 8601 format string (`"%FT%H:%M:%OS%Oz"`), for use with `fo
 
 ## `violet.sort` (enum constants)
 
-`violet.sort` contains keys referring to sorting methods. Its use is mandatory with functions that require sorting. Sorting is currently implemented entirely in C++ code, and these keys refer to which sorting method is used.
+`violet.sort` contains keys referring to sorting methods. Its use is optional as of violet 0.23.0, but was mandatory prior to this version. 
 
-In the future, I would like to replace this with more dynamic sorting, but this is hard to do without sourcing tons of data into iris, which will tank performance.
+As of violet 0.23.0, these are string values that correspond to builtin fields.
 
-### `violet.sort.by_creation_date` (enum constant value)
+### `violet.sort.by_creation_date`
+
+Value: `"date"`
 
 Refers to the sort method that sorts by (in order):
 
 1. `date`, if present
 2. The filename (fallback)
 
-### `violet.sort.by_last_modified_date` (enum constant value)
+### `violet.sort.by_last_modified_date`
+
+Value: `"last_modified"`
 
 Refers to the sort method that sorts by (in order):
 
@@ -45,7 +49,9 @@ Refers to the sort method that sorts by (in order):
 2. `date`, if present
 3. The filename (fallback)
 
-### `violet.sort.by_title` (enum constant value)
+### `violet.sort.by_title`
+
+Value: `"title"`
 
 Refers to the sort method that sorts by `page.title`
 

@@ -7,6 +7,58 @@
 
 {{ page.table_of_contents }}
 
+## Sort methods
+
+This section describes the sort functions used to describe arbitrary sort methods.
+
+### Base syntax
+
+Simply passing `"field_name"` (or one of the `violet.sort.*` constants) to any method requiring a sort method invokes default sort of that field.
+
+The `violet.sort.*` constants may also correspond to non-standard default sorts, for example in how `by_last_modified_date` first sorts by `last_modified` and then by `date`, even though it technically only corresponds to one field.
+
+### Defaults
+
+The default sort direction is descending. All new fields will have the same default. This is with the excption of the default sort for `"title"`. `"title"` default sorts ascending instead, to avoid breaking sites that rely on this being the default.
+
+### Extended syntax
+
+`base syntax | ModifyingFunction`
+
+Where `base syntax` is either a string or one of the `violet.sort.*` constants, and `ModifyingFunctions` is one of the functions described in this section.
+
+In iris, the `|` syntax is syntactic sugar for invoking a function. The functions used for assembling a sort method are described in the next section.
+
+### Functions
+
+#### `SortBy`
+
+Can be used to explicitly define a key, or in the future, define extra sort keys. Will currently throw if `SortBy` is used twice. 
+
+When used on the first key in a sort definition, using SortBy is redundant, but not illegal. As an example, both these calls are identical:
+
+```jinja
+{{ listPages(".", violet.sort.by_creation_date) }}
+{{ listPages(".", SortBy(violet.sort.by_creation_date)) }}
+```
+
+#### `SortDirAsc`
+
+Overrides the sort direction to be ascending.
+
+Example:
+```jinja
+{{ listPages(".", violet.sort.by_creation_date | SortDirAsc) }}
+```
+
+#### `SortDirDesc`
+
+Overrides the sort direction to be descending. This is the default for most sorts, and is often redundant, but still provided for easy readability. Using it even if it is technically redundant is still recommended, as the default sort may be subject to change in the future.
+
+```jinja
+{{ listPages(".", violet.sort.by_creation_date | SortDirDesc) }}
+```
+
 ## `render(frontmatterRef)`
 
 *Added in 0.9.0*
@@ -51,11 +103,11 @@ A location relative to the provided `object`. For example:
 * `listPages(".")`: Lists pages relative to the folder the current page being rendered. Useful if you only care about subtrees from a given page
 * `listPages("/some/specific/folder")`: lists the content of a specific folder. Can be useful for certain manual lists.
 
-#### `sortMethod` (enum constant: `violet.sort`)
+#### `sortMethod`
 
 Defaults to `violet.sort.by_title`.
 
-Must be set to one of the values in the global variable `violet.sort`. See [the spec for the global `violet` variable](/schemas/violet.md#violetsort-enum-constants).
+Must be a string corresponding to a key in the [page object](/schemas/page.md), or a compound object created by using sort method calls. See [the section on sort methods](#sort-methods) for more information.
 
 ## `treePages(location[, sortMethod[, leafSortMethod]])`
 
@@ -95,13 +147,13 @@ Where to list. May be a relative path or an absolute path
 * `treePages(".")`: Lists pages relative to the folder the current page is in. Useful if you only care about subtrees from a given page
 * `treePages("/some/specific/folder")`: lists the content of a specific folder. Can be useful for certain manual lists.
 
-#### `sortMethod` (enum constant: `violet.sort`)
+#### `sortMethod`
 
 Defaults to `violet.sort.by_title`.
 
-This defines the sort method for the pages. If `leafSortMethod` is also supplied, this specifies how to sort the group nodes (folders).
+Must be a string corresponding to a key in the [page object](/schemas/page.md), or a compound object created by using sort method calls. See [the section on sort methods](#sort-methods) for more information.
 
-Must be set to one of the values in the global variable `violet.sort`. See [the spec for the global `violet` variable](/schemas/violet.md#violetsort-enum-constants).
+This defines the sort method for the pages. If `leafSortMethod` is also supplied, this specifies how to sort the group nodes (folders).
 
 **Note:** The data objects for pages and folders are separated in the data object, so no sorting method allows interchangeably mixing folder trees and individual files.
 
@@ -111,7 +163,7 @@ Defaults to `sortMethod`.
 
 This sort method specifies how to sort the leaf items, i.e. non-README files.
 
-Must be set to one of the values in the global variable `violet.sort`. See [the spec for the global `violet` variable](/schemas/violet.md#violetsort-enum-constants).
+Must be a string corresponding to a key in the [page object](/schemas/page.md), or a compound object created by using sort method calls. See [the section on sort methods](#sort-methods) for more information.
 
 ## `listPagesByTaxonomy(taxonomy, value)`
 
@@ -173,9 +225,11 @@ Returns an empty list if `pageNumber` exceeds the number of available pages.
 
 Either an absolute path (the path is relative to the site), or a relative patht (the path is relative to the page being rendered).
 
-#### `sortMethod` (enum constant: `violet.sort`)
+#### `sortMethod`
 
-Must be set to one of the values in the global variable `violet.sort`. See [the spec for the global `violet` variable](/schemas/violet.md#violetsort-enum-constants)
+Defaults to `violet.sort.by_title`.
+
+Must be a string corresponding to a key in the [page object](/schemas/page.md), or a compound object created by using sort method calls. See [the section on sort methods](#sort-methods) for more information.
 
 #### `pageSize`
 

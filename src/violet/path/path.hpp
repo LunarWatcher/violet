@@ -2,6 +2,7 @@
 // Note: This file is a candidate for being merged into stc: https://codeberg.org/LunarWatcher/stc
 // It must NOT contain includes to other parts of violet.
 
+#include <compare>
 #include <filesystem>
 #include <vector>
 #include <string>
@@ -167,6 +168,10 @@ public:
 
     bool empty() const {
         return this->segments.empty();
+    }
+
+    std::weak_ordering operator<=>(const path& other) const {
+        return this->segments <=> other.segments;
     }
 };
 

@@ -6,7 +6,6 @@
 
 #include <filesystem>
 #include <iris/iris.hpp>
-#include <stacktrace>
 
 namespace violet {
 
@@ -21,7 +20,8 @@ IrisManager::IrisManager(
     dateTimeFuncs(*this),
     fileFuncs(*this),
     langFuncs(*this),
-    escapingFuncs(*this)
+    escapingFuncs(*this),
+    sortFuncs(*this)
 {
     reloadEnv();
     reloadMacros();

@@ -1,12 +1,16 @@
 #include "TreePagesData.hpp"
-#include "violet/paginator/SortPredicates.hpp"
+#include "violet/algorithm/SortMethod.hpp"
 
 namespace violet {
 
-iris::DataObject TreePagesData::convert(SortMethod leafSort, SortMethod folderSort) {
+iris::DataObject TreePagesData::convert(
+    const SortMethod& leafSort,
+    const SortMethod& folderSort
+) {
     std::vector<TreePagesData> rawFlatSubfolders;
 
-    std::sort(items.begin(), items.end(), sort::sortMethodsRef.at(leafSort));
+    std::sort(items.begin(), items.end(), synthesizeFrontmatterSort(leafSort));
+    auto folderSortFunc = synthesizeFrontmatterSort(folderSort);
 
     rawFlatSubfolders.reserve(subfolders.size());
     for (const auto& [_, v] : subfolders) {
@@ -17,27 +21,12 @@ iris::DataObject TreePagesData::convert(SortMethod leafSort, SortMethod folderSo
         rawFlatSubfolders.begin(),
         rawFlatSubfolders.end(),
         [&](const TreePagesData& a, const TreePagesData& b) -> bool {
-            if (a.index && b.index) {
-                return sort::sortMethodsRef.at(folderSort)(*a.index, *b.index);
-            } else if (!a.index && !b.index) {
+            if (!a.index && !b.index) {
                 return a.folder_name < b.folder_name;
-            }
-
-            switch (folderSort) {
-            case SortMethod::ByCreationDate:
-            case SortMethod::ByLastModifiedDate: {
-                // Sort index-havers before index havern'ts
+            } else if (!a.index || !b.index) {
                 return a.index.has_value();
             }
-            case SortMethod::ByTitle: {
-                auto aName = a.index ? a.index->title : a.folder_name;
-                auto bName = b.index ? b.index->title : b.folder_name;
-                // TODO: not optimal
-                return aName < bName;
-            }
-            default:
-                std::unreachable();
-            }
+            return folderSortFunc(*a.index, *b.index);
         }
     );
 

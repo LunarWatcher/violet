@@ -11,7 +11,8 @@ struct SingleSortCacheKey {
     SortMethod method;
     std::string resolvedScope;
 
-    std::strong_ordering operator<=>(const SingleSortCacheKey& other) const {
+    std::weak_ordering operator<=>(const SingleSortCacheKey& other) const {
+        // TODO: why is vector weak_ordering? Seems to cooperate fine with strong ordering but not the other way around
         auto i = (method <=> other.method);
         if (i == 0) {
             i = (resolvedScope <=> other.resolvedScope);
@@ -24,7 +25,7 @@ struct DualSortCacheKey {
     SortMethod nodeMethod;
     std::string resolvedScope;
 
-    std::strong_ordering operator<=>(const DualSortCacheKey& other) const {
+    std::weak_ordering operator<=>(const DualSortCacheKey& other) const {
         auto i = (nodeMethod <=> other.nodeMethod);
         if (i == 0) {
             i = (leafMethod <=> other.leafMethod);
@@ -41,8 +42,11 @@ class FileFunctions {
 private:
     IrisManager& man;
 
+    // TODO: the conversion itself likely doesn't incur all that much overhead. Maybe it's better for memory use to
+    // store pointers to the frontmatter objects?
     std::map<DualSortCacheKey, iris::DataObject> treePagesCache;
     std::map<SingleSortCacheKey, iris::DataObject> listPagesCache;
+
 public:
     FileFunctions(IrisManager& man);
 

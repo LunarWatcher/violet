@@ -1,6 +1,7 @@
 #pragma once
 
 #include "iris/data/DataObject.hpp"
+#include "iris/data/DataPointer.hpp"
 #include "minilog/minilog.hpp"
 #include "violet/generate/ProcessedFileType.hpp"
 #include "violet/parsing/LinkTranslate.hpp"
@@ -102,6 +103,30 @@ struct Frontmatter {
             internalPath.to_string(true),
             title,
             internalUrl.to_string(true)
+        );
+    }
+
+    iris::DataObject get(iris::DataPointer ptr) const {
+        if (ptr.path.at(0) == "data") {
+            ptr.path.erase(ptr.path.begin());
+            return iris::DataObject(data).get(ptr);
+        }
+
+        if (ptr.path.at(0) == "title") {
+            return title;
+        } else if (ptr.path.at(0) == "date") {
+            return date.has_value() ? iris::DataObject(*date) : iris::DataObject(nullptr);
+        } else if (ptr.path.at(0) == "last_modified") {
+            return last_modified.has_value() ? iris::DataObject(*last_modified) : (
+                date.has_value() ? iris::DataObject(*date) : nullptr
+            );
+        } else if (ptr.path.at(0) == "summary") {
+            return summary.has_value() ? iris::DataObject(*summary) : nullptr;
+        }
+
+        [[unlikely]]
+        throw std::runtime_error(
+            std::format("Unrecognized sort key: {}", ptr.join())
         );
     }
 

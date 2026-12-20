@@ -1,9 +1,5 @@
 #!/usr/bin/bash
-
-echo "Doing clean build"
-
 git_root=$(git rev-parse --show-toplevel)
-cd "$git_root"
 
 build() {
     # rm CMakeCache.txt
@@ -26,6 +22,33 @@ build() {
     fi
 }
 
+preflight-headers() {
+    cd "$git_root/src"
+
+    valid="true"
+    for file in $(find . -name '*.hpp'); do
+        file="${file#./}"
+        if ! grep "$file" CMakeLists.txt >/dev/null; then
+            valid="false"
+            echo "    $file"
+            # TODO: Do we have a way to easily add it automatically without losing the structure in the list?
+        fi
+    done
+
+    if [[ "$valid" == "false" ]]; then
+        return 1
+    fi
+}
+
+echo "Checking the header list in src/CMakeLists.txt..."
+if ! preflight-headers; then
+    echo "Invalid header list in src/CMakeLists.txt. See log output above for missing files"
+    exit 1
+fi
+
+echo "Doing clean build"
+
+cd "$git_root"
 mkdir -p build-precommit
 cd build-precommit
 
