@@ -18,9 +18,9 @@ SortFunctions::SortFunctions(IrisManager& man) {
 }
 
 iris::DataObject SortFunctions::SortBy(iris::Arguments& args) {
-    if (args.size() >= 1) {
+    if (args.size() > 1) {
         throw iris::CallbackError(
-            "SortBy currently allows 0 parameters. In the future, it will allow 1 (chained sort pipe calls) "
+            "SortBy currently allows 1 parameter. In the future, it will allow 2 (chained sort pipe calls) "
             "to allow multi-key sort, but this is not yet implemented."
         );
     }
