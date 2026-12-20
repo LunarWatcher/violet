@@ -17,6 +17,10 @@ Simply passing `"field_name"` (or one of the `violet.sort.*` constants) to any m
 
 The `violet.sort.*` constants may also correspond to non-standard default sorts, for example in how `by_last_modified_date` first sorts by `last_modified` and then by `date`, even though it technically only corresponds to one field.
 
+### Defaults
+
+The default sort direction is descending. All new fields will have the same default. This is with the excption of the default sort for `"title"`. `"title"` default sorts ascending instead, to avoid breaking sites that rely on this being the default.
+
 ### Extended syntax
 
 `base syntax | ModifyingFunction`
