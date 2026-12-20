@@ -47,7 +47,6 @@ private:
     std::map<DualSortCacheKey, iris::DataObject> treePagesCache;
     std::map<SingleSortCacheKey, iris::DataObject> listPagesCache;
 
-    std::vector<SortKey> decodeSortKey(const iris::DataObject& src);
 public:
     FileFunctions(IrisManager& man);
 

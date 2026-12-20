@@ -9,7 +9,7 @@ TEST_CASE_PERSISTENT_FIXTURE(
     "Test listPagesPaginated's sort methods"
 ) {
     auto debug = getDebug("listpagespaginatedtests.html");
-    REQUIRE(debug.size() == 3);
+    REQUIRE(debug.size() == 7);
 
     std::unordered_map<std::string, int64_t> created {
         {"1", 1790978400ll},
@@ -43,9 +43,9 @@ TEST_CASE_PERSISTENT_FIXTURE(
         for (size_t i = 0; i < 5; ++i) {
             INFO("Index = " << i);
             INFO(result.at(i).dump(4));
+            REQUIRE(result.at(i).at("title") == titleOrder.at(i));
             REQUIRE(result.at(i).at("date").get<int64_t>() == created.at(titleOrder.at(i)));
             REQUIRE(result.at(i).at("last_modified").get<int64_t>() == lastModified.at(titleOrder.at(i)));
-            REQUIRE(result.at(i).at("title") == titleOrder.at(i));
         }
     };
 
@@ -60,14 +60,30 @@ TEST_CASE_PERSISTENT_FIXTURE(
     }
     SECTION("byLastModified") {
         impl("byModified", {
-                "3",
+            "3",
             "4",
             "2",
             "1",
             "5",
         });
+        impl("byModifiedDescExplicit", {
+            "3",
+            "4",
+            "2",
+            "1",
+            "5",
+        });
+        impl("byModifiedAsc", {
+            "5",
+            "1",
+            "2",
+            "4",
+            "3",
+        });
     }
     SECTION("byTitle") {
         impl("byTitle", {"1", "2", "3", "4", "5"});
+        impl("byTitleAscExplicit", {"1", "2", "3", "4", "5"});
+        impl("byTitleDesc", {"5", "4", "3", "2", "1"});
     }
 }

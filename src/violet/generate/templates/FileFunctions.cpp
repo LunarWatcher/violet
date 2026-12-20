@@ -50,36 +50,6 @@ FileFunctions::FileFunctions(IrisManager& man) : man(man) {
     });
 }
 
-// TODO: this can probably be turned into a global
-std::vector<SortKey> FileFunctions::decodeSortKey(const iris::DataObject& src) {
-    if (src.is_string()) {
-        return {
-            SortKey(src.get<iris::String>())
-        };
-    } else if (src.is_array()) {
-        std::vector<SortKey> out;
-        auto old = src.get<iris::Array>();
-        std::transform(
-            old.begin(),
-            old.end(),
-            out.begin(),
-            [](const auto& dataObject) {
-                return SortKey(dataObject);
-            }
-        );
-        return out;
-    } else {
-        [[unlikely]]
-        throw iris::CallbackError(
-            std::format(
-                "Illegal type passed to sort key: expected string (name of an indexable column) or pipe syntax, "
-                "got {}",
-                src.type()
-            )
-        );
-    }
-}
-
 iris::DataObject FileFunctions::listPagesByTaxonomy(iris::Arguments& args) {
     auto& root = man.cfg.root();
     auto taxonomy = args.at(0)->get<iris::String>();
@@ -145,7 +115,7 @@ iris::DataObject FileFunctions::listPagesByTaxonomy(iris::Arguments& args) {
 
 iris::DataObject FileFunctions::listPages(iris::Arguments& args, RenderContext* ctx) {
     auto scope = args.at(0)->get<iris::String>();
-    auto sortMethod = args.size() >= 2 ? decodeSortKey(*args.at(1)) : DefaultSortByTitle;
+    auto sortMethod = args.size() >= 2 ? SortKey::decodeSortKey(*args.at(1)) : DefaultSortByTitle;
 
     violet::path p = scope.starts_with('/') ? "/" : ctx->fm.internalPath.parent_path();
     p.join(scope);
@@ -217,9 +187,9 @@ iris::DataObject FileFunctions::listPages(iris::Arguments& args, RenderContext* 
 iris::DataObject FileFunctions::treePages(iris::Arguments& args, RenderContext* ctx) {
     auto scope = args.at(0)->get<iris::String>();
 
-    auto sortMethod = args.size() >= 2 ? decodeSortKey(*args.at(1)) : DefaultSortByTitle;
+    auto sortMethod = args.size() >= 2 ? SortKey::decodeSortKey(*args.at(1)) : DefaultSortByTitle;
 
-    auto leafSortMethod = args.size() >= 3 ? decodeSortKey(*args.at(2)) : sortMethod;
+    auto leafSortMethod = args.size() >= 3 ? SortKey::decodeSortKey(*args.at(2)) : sortMethod;
 
     violet::path p = scope.starts_with('/') ? "/" : ctx->fm.internalPath.parent_path();
     p.join(scope);
@@ -382,7 +352,7 @@ iris::DataObject FileFunctions::listPagesPaginated(iris::Arguments& args, Render
     const auto& frontmatter = ctx->fm;
     const auto scope = args.at(0)->get<iris::String>();
 
-    const auto sortMethod = decodeSortKey(*args.at(1));
+    const auto sortMethod = SortKey::decodeSortKey(*args.at(1));
 
     uint64_t pageSize = 50;
     uint64_t pageNumber = 1;

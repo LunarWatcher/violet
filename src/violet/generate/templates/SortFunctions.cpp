@@ -33,30 +33,28 @@ iris::DataObject SortFunctions::SortBy(iris::Arguments& args) {
 
 // TODO; I'm not entirely convinced that this is better than raw object access and then validating at sort time.
 iris::DataObject SortFunctions::SortDirAsc(iris::Arguments& args) {
-    auto arr = args.at(0)->get<iris::Array>();
+    auto arr = SortKey::decodeSortKey(*args.at(0));
     if (arr.empty()) {
         throw iris::CallbackError(
             "SortDirAsc may not be the first function call in a sort descriptor."
         );
     }
-    SortKey tmp = *args.back();
+    SortKey& tmp = arr.back();
     tmp.dir = SortDirection::Ascending;
 
-    arr.back() = tmp;
     return arr;
 }
 
 iris::DataObject SortFunctions::SortDirDesc(iris::Arguments& args) {
-    auto arr = args.at(0)->get<iris::Array>();
+    auto arr = SortKey::decodeSortKey(*args.at(0));
     if (arr.empty()) {
         throw iris::CallbackError(
             "SortDirDesc may not be the first function call in a sort descriptor."
         );
     }
-    SortKey tmp = *args.back();
+    SortKey& tmp = arr.back();
     tmp.dir = SortDirection::Descending;
 
-    arr.back() = tmp;
     return arr;
 }
 
