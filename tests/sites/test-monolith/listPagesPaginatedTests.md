@@ -26,3 +26,11 @@
 
 \[\[violet-test(byCreated):||{{ byCreated }}||\]\]
 
+{# expected; 1 2 3 4 5 #}
+{% set byCustomFieldDesc = listPagesPaginated("/datedContent/", "data.sort" | SortDirDesc) %}
+{# expected; 4 3 2 1 5 #}
+{% set byCustomFieldAsc = listPagesPaginated("/datedContent/", "data.sort" | SortDirAsc) %}
+
+\[\[violet-test(byCustomFieldDesc):||{{ byCustomFieldDesc }}||\]\]
+\[\[violet-test(byCustomFieldAsc):||{{ byCustomFieldAsc }}||\]\]
+

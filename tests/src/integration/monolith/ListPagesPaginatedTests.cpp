@@ -9,7 +9,7 @@ TEST_CASE_PERSISTENT_FIXTURE(
     "Test listPagesPaginated's sort methods"
 ) {
     auto debug = getDebug("listpagespaginatedtests.html");
-    REQUIRE(debug.size() == 7);
+    REQUIRE(debug.size() == 9);
 
     std::unordered_map<std::string, int64_t> created {
         {"1", 1790978400ll},
@@ -85,5 +85,10 @@ TEST_CASE_PERSISTENT_FIXTURE(
         impl("byTitle", {"1", "2", "3", "4", "5"});
         impl("byTitleAscExplicit", {"1", "2", "3", "4", "5"});
         impl("byTitleDesc", {"5", "4", "3", "2", "1"});
+    }
+
+    SECTION("byCustomField") {
+        impl("byCustomFieldDesc", { "1", "2", "3", "4", "5" });
+        impl("byCustomFieldAsc", { "4", "3", "2", "1", "5" });
     }
 }
