@@ -63,15 +63,23 @@ set(VIOLET_SRCS
 set(VIOLET_HDRS
     violet/CommandLine.hpp
 
+    violet/algorithm/SortMethod.hpp
+
     violet/conf/Config.hpp
     violet/conf/Frontmatter.hpp
+    violet/conf/MarkdownConfig.hpp
     violet/conf/ThemeConfig.hpp
 
     violet/data/Constants.hpp
     violet/data/GenerateOpts.hpp
     violet/data/InitOpts.hpp
     violet/data/RenderResult.hpp
+    violet/data/ServeOpts.hpp
     violet/data/VioletGlobal.hpp
+
+    violet/exceptions/FatalError.hpp
+    violet/exceptions/FileParsingException.hpp
+    violet/exceptions/SyntaxError.hpp
 
     violet/generate/FileManager.hpp
     violet/generate/ProcessedFileType.hpp
@@ -79,6 +87,8 @@ set(VIOLET_HDRS
 
     violet/generate/buildmeta/BuildMeta.hpp
     violet/generate/buildmeta/BuildMetaJson.hpp
+
+    violet/generate/cache/MetadataCache.hpp
 
     violet/generate/templates/IrisManager.hpp
     violet/generate/templates/DateTimeFunctions.hpp
@@ -108,9 +118,20 @@ set(VIOLET_HDRS
     violet/parsing/markdown/CommonDefs.hpp
     violet/parsing/markdown/ContextConsumingNodes.hpp
     violet/parsing/markdown/ContextProvidingNodes.hpp
-    violet/parsing/markdown/DocumentContext.hpp
     violet/parsing/markdown/DOMTree.hpp
+    violet/parsing/markdown/DocumentContext.hpp
     violet/parsing/markdown/ElementaryNodes.hpp
+    violet/parsing/markdown/MetaNodes.hpp
+    violet/parsing/markdown/ParseAPI.hpp
+
+    violet/parsing/markdown/output/ContentDeclaration.hpp
+
+    violet/path/path.hpp
+
+    violet/serve/meta/include-guard.hpp
+    violet/serve/ServerContext.hpp
+
+    violet/transitional/JsonToDataObject.hpp
 
     violet/util/ErrorHandling.hpp
     violet/util/FileHelper.hpp
