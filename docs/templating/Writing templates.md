@@ -53,12 +53,15 @@ cat > themes/my-silly-theme/violet-theme.json <<EOF
 {
     "mount": [
         "assets"
-    ]
+    ],
+    "data": {
+
+    }
 }
 EOF
 ```
 
-This is required for the `assets` folder to be copied to the output, and your site by extension. For an extended explaination of how `mount` works, see [the docs for themes](Themes.md).
+This is required for the `assets` folder to be copied to the output, and your site by extension. For an extended explaination of how `mount` works, see [the docs for themes](Themes.md). If you want to experiment, you can also try putting theme constants in the `data` object in `violet-theme.json`, though this is left as an exercise to the reader. Theme variables are dereferenced with `{{ theme.data }}`
 
 You'll then need to add `"theme": "my-silly-theme"` to your `violet.json`.
 
@@ -200,11 +203,11 @@ You now have a blank `header.iris`: try adding a basic header to it. You can als
 
 If you want more data from the page, see [the frontmatter schema](/schemas/Frontmatter.md).
 
-## Paginated `page_list`s 
+## Paginated `page_list`s
 
 The other major built-in type of page is the `page_list`. As the name suggests, it's a special page type for lists. However, the default type doesn't have anything special enabled. You can use `page_list` as a manual list, and call some special methods to manually list out files. However, this disables functionality like pagination, due to how the engine works. If you want pagination, which will be most real-world examples, you'll want a paginated page list.
 
-Paginated page lists are a subset of `page_list`s with some extra config options. Specifically, it's defined as a `"layout": "page_list"` where the additional `"listing": {}` object is present and not null. `listing` is where the options for the cool features of the pagination are defined. However, for now, you do not need to worry about these. 
+Paginated page lists are a subset of `page_list`s with some extra config options. Specifically, it's defined as a `"layout": "page_list"` where the additional `"listing": {}` object is present and not null. `listing` is where the options for the cool features of the pagination are defined. However, for now, you do not need to worry about these.
 
 Let's create a file and set the `page_size` to 2. The reason we do this is to make it easier to provoke pagination to make it more obvious what's going on. Create `blog/README.md` and populate it with:
 
@@ -308,7 +311,7 @@ If you look at the logs when you generate, you're told where the pages go. Here'
 
 Writing the full pagination controls is left as an exercise to the reader. The pagination controls on my website are no less than 47 lines at the time of writing - but it could be much shorter if I had written it in javascript instead.
 
-Consequently, actually writing the full controls is left as an exercise to the reader. However, for now, we'll settle for some very basic controls. In `page_list.iris`, add:
+Consequently, actually writing the full controls is left as an exercise to the reader, as there are lots of ways to go about it more dynamically. However, for now, we'll settle for some very basic controls by using a builtin function meant for creating a reasonable list of page numbers. In `page_list.iris`, add:
 
 ```jinja
 <ul>
