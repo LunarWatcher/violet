@@ -148,18 +148,7 @@ iris::DataObject FileFunctions::listPagesByTaxonomy(iris::Arguments& args) {
 
 iris::DataObject FileFunctions::listPages(iris::Arguments& args, RenderContext* ctx) {
     auto scope = args.at(0)->get<iris::String>();
-    auto sortMethod = SortMethod::ByTitle;
-    if (args.size() == 2) {
-        auto opt = safeCastEnum<SortMethod>(args.at(1)->get<iris::Int>());
-        if (opt) {
-            sortMethod = *opt;
-        } else {
-            [[unlikely]]
-            throw iris::CallbackError(
-                "listPages got invalid sort method: make sure you use the constants in violet.sort"
-            );
-        }
-    }
+    auto sortMethod = args.size() >= 2 ? decodeSortKey(*args.at(1)) : DefaultSortByTitle;
 
     violet::path p = scope.starts_with('/') ? "/" : ctx->fm.internalPath.parent_path();
     p.join(scope);
@@ -221,7 +210,7 @@ iris::DataObject FileFunctions::listPages(iris::Arguments& args, RenderContext* 
     std::sort(
         fms.begin(),
         fms.end(),
-        sort::sortMethodsRef.at(sortMethod)
+        synthesizeFrontmatterSort(sortMethod)
     );
 
     this->listPagesCache[cacheKey] = fms;
@@ -231,30 +220,9 @@ iris::DataObject FileFunctions::listPages(iris::Arguments& args, RenderContext* 
 iris::DataObject FileFunctions::treePages(iris::Arguments& args, RenderContext* ctx) {
     auto scope = args.at(0)->get<iris::String>();
 
-    auto sortMethod = SortMethod::ByTitle;
-    if (args.size() >= 2) {
-        auto opt = safeCastEnum<SortMethod>(args.at(1)->get<iris::Int>());
-        if (opt) {
-            sortMethod = *opt;
-        } else {
-            [[unlikely]]
-            throw iris::CallbackError(
-                "treePages got invalid sort method: make sure you use the constants in violet.sort"
-            );
-        }
-    }
-    auto leafSortMethod = sortMethod;
-    if (args.size() >= 3) {
-        auto opt = safeCastEnum<SortMethod>(args.at(2)->get<iris::Int>());
-        if (opt) {
-            leafSortMethod = *opt;
-        } else {
-            [[unlikely]]
-            throw iris::CallbackError(
-                "treePages got invalid leafSortMethod: make sure you use the constants in violet.sort"
-            );
-        }
-    }
+    auto sortMethod = args.size() >= 2 ? decodeSortKey(*args.at(1)) : DefaultSortByTitle;
+
+    auto leafSortMethod = args.size() >= 3 ? decodeSortKey(*args.at(2)) : sortMethod;
 
     violet::path p = scope.starts_with('/') ? "/" : ctx->fm.internalPath.parent_path();
     p.join(scope);
@@ -417,15 +385,7 @@ iris::DataObject FileFunctions::listPagesPaginated(iris::Arguments& args, Render
     const auto& frontmatter = ctx->fm;
     const auto scope = args.at(0)->get<iris::String>();
 
-    const auto sortMethod = safeCastEnum<SortMethod>(
-        args.at(1)->get<iris::Int>()
-    );
-
-    if (!sortMethod.has_value()) {
-        throw iris::CallbackError(
-            "listPagesPaginated got illegal sortMethod. Make sure you're using one of the values in violet.sort."
-        );
-    }
+    const auto sortMethod = decodeSortKey(*args.at(1));
 
     uint64_t pageSize = 50;
     uint64_t pageNumber = 1;
@@ -443,7 +403,7 @@ iris::DataObject FileFunctions::listPagesPaginated(iris::Arguments& args, Render
         this->man.metaCache,
         pageSize,
         scope,
-        *sortMethod
+        sortMethod
     };
     if (pageNumber == 0) {
         throw iris::CallbackError("Page numbers are 1-indexed");

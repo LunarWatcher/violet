@@ -76,8 +76,8 @@ public:
         FileManager& fileMan,
         MetadataCache& metaCache,
         const std::filesystem::path& prefix = ".",
-        const std::vector<SortKey>& sortMethod = {
-            SortKey { "date" }
+        const SortMethod& sortMethod = {
+            SortKey { "date" },
         }
     );
 
@@ -87,8 +87,8 @@ public:
         MetadataCache& metaCache,
         size_t pageSize,
         const std::filesystem::path& prefix = ".",
-        const std::vector<SortKey>& sortMethod = {
-            SortKey { "date" }
+        const SortMethod& sortMethod = {
+            SortKey { "date" },
         }
     );
 

@@ -15,9 +15,9 @@ inline const iris::DataObject violet_global = iris::Object {
         {"iso", DateFormatISO },
     }},
     {"sort", iris::Object {
-        {"by_creation_date", "date"},
-        {"by_last_modified_date", "last_modified"},
-        {"by_title", "title"},
+        {"by_creation_date", std::string("date")},
+        {"by_last_modified_date", std::string("last_modified")},
+        {"by_title", std::string("title")},
     }},
     {"version", std::string(GitVersion())},
 };

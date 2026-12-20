@@ -8,7 +8,7 @@
 namespace violet {
 
 struct SingleSortCacheKey {
-    std::vector<SortKey> method;
+    SortMethod method;
     std::string resolvedScope;
 
     std::weak_ordering operator<=>(const SingleSortCacheKey& other) const {
@@ -21,8 +21,8 @@ struct SingleSortCacheKey {
     }
 };
 struct DualSortCacheKey {
-    std::vector<SortKey> leafMethod;
-    std::vector<SortKey> nodeMethod;
+    SortMethod leafMethod;
+    SortMethod nodeMethod;
     std::string resolvedScope;
 
     std::weak_ordering operator<=>(const DualSortCacheKey& other) const {

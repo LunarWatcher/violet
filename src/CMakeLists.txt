@@ -29,9 +29,10 @@ set(VIOLET_SRCS
 
     violet/generate/templates/IrisManager.cpp
     violet/generate/templates/DateTimeFunctions.cpp
-    violet/generate/templates/FileFunctions.cpp
     violet/generate/templates/EscapingFunctions.cpp
+    violet/generate/templates/FileFunctions.cpp
     violet/generate/templates/LangFunctions.cpp
+    violet/generate/templates/SortFunctions.cpp
 
     violet/generate/templates/types/RenderContext.cpp
     violet/generate/templates/types/TreePagesData.cpp
@@ -82,9 +83,10 @@ set(VIOLET_HDRS
 
     violet/generate/templates/IrisManager.hpp
     violet/generate/templates/DateTimeFunctions.hpp
-    violet/generate/templates/FileFunctions.hpp
     violet/generate/templates/EscapingFunctions.hpp
+    violet/generate/templates/FileFunctions.hpp
     violet/generate/templates/LangFunctions.hpp
+    violet/generate/templates/SortFunctions.hpp
 
     violet/generate/templates/ext/SafeCastEnum.hpp
 

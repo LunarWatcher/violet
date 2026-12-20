@@ -114,10 +114,8 @@ TEST_CASE("Blog integration tests") {
             );
 
             std::ifstream f(indexFile);
-            {
-                INFO("Attempting to open " << indexFile.string());
-                REQUIRE(bool(f));
-            }
+            INFO("Attempting to open " << indexFile.string());
+            REQUIRE(bool(f));
 
             std::string content = tests::readFile(f);
             INFO("Full content: " << content);

@@ -95,7 +95,7 @@ Paginator::Paginator(
     std::sort(
         fm.begin(),
         fm.end(),
-        synthesizeFrontmatterSort(
+        synthesizeFrontmatterPtrSort(
             sortMethod
         )
     );

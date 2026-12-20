@@ -11,7 +11,7 @@ struct TreePagesData {
 
     std::optional<Frontmatter> index = std::nullopt;
 
-    iris::DataObject convert(SortMethod leafSort, SortMethod folderSort);
+    iris::DataObject convert(const SortMethod& leafSort, const SortMethod& folderSort);
 };
 
 }
