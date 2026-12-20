@@ -1,14 +1,16 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include "fixtures/TestSiteFixture.hpp"
+#include "fixtures/TestSites.hpp"
 #include "violet/parsing/LinkTranslate.hpp"
 
 namespace {
 
-TEST_CASE_PERSISTENT_FIXTURE(
-    (tests::TestSiteFixture<tests::SiteVariant::TestMonolith, true>),
+TEST_CASE(
     "Internal URLs to files that exist should be recognized as valid"
 ) {
+    const auto& testSite = tests::DefaultTestMonolith();
+    
     std::unordered_map<std::string, std::string> testLinkPairs = {
         {"README.md", "listPagesPaginatedTests.md"},
         {"README.md", "/"},
@@ -28,16 +30,17 @@ TEST_CASE_PERSISTENT_FIXTURE(
             violet::checkPathValidity(
                 k,
                 v,
-                sourcePath()
+                testSite.sourcePath()
             )
         );
     }
 }
 
-TEST_CASE_PERSISTENT_FIXTURE(
-    (tests::TestSiteFixture<tests::SiteVariant::TestMonolith, true>),
+TEST_CASE(
     "Internal URLs to files that don't exist should be recognized as invalid"
 ) {
+    const auto& testSite = tests::DefaultTestMonolith();
+
     std::unordered_map<std::string, std::string> testLinkPairs = {
         {"README.md", "json/"},
         {"README.md", "/json_altroot/"},
@@ -54,7 +57,7 @@ TEST_CASE_PERSISTENT_FIXTURE(
             violet::checkPathValidity(
                 k,
                 v,
-                sourcePath()
+                testSite.sourcePath()
             )
         );
     }

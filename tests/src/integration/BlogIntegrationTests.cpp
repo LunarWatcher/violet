@@ -1,5 +1,5 @@
 #include "fixtures/LoadWorkspace.hpp"
-#include "fixtures/TestSiteGenerator.hpp"
+#include "fixtures/TestSites.hpp"
 #include "utils/FileReader.hpp"
 #include "utils/StringUtils.hpp"
 #include <catch2/catch_test_macros.hpp>
@@ -7,10 +7,7 @@
 #include <nlohmann/json.hpp>
 
 TEST_CASE("Blog integration tests") {
-    tests::TestSiteGenerator testGen {
-        tests::SiteVariant::BlogTestSite
-    };
-    testGen.generateWithAsserts();
+    const auto& testGen = tests::DefaultBlogTestSite();
     
     SECTION("The metadata should be correct") {
         std::ifstream f(testGen.buildPath() / "_violet-meta.json");

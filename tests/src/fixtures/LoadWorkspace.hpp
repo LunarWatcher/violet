@@ -19,7 +19,7 @@ enum class SiteVariant {
     BlogTestSite,
 
     /**
-     * For everything else  
+     * For everything else
      */
     TestMonolith,
 };

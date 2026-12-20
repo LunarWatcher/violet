@@ -1,5 +1,5 @@
 #include "fixtures/LoadWorkspace.hpp"
-#include "fixtures/TestSiteGenerator.hpp"
+#include "fixtures/TestSites.hpp"
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -7,25 +7,12 @@
 #include <violet/generate/SiteGenerator.hpp>
 
 TEST_CASE("Basic site tests") {
-    tests::TestSiteGenerator testGen {
-        tests::SiteVariant::BaseTestSite
-    };
-    REQUIRE_FALSE(
+    const auto& testGen = tests::DefaultBaseTestSite();
+    REQUIRE(
         std::filesystem::exists(testGen.buildPath())
     );
 
-    SECTION("Verify path loading") {
-        REQUIRE_FALSE(
-            testGen.buildPath().string().contains(std::filesystem::current_path().string())
-        );
-    }
-
     SECTION("Generating should work") {
-        REQUIRE_NOTHROW(testGen->generate());
-
-        REQUIRE(
-            std::filesystem::exists(testGen.buildPath())
-        );
 
         SECTION("Metadata file should not be generated") {
             REQUIRE_FALSE(

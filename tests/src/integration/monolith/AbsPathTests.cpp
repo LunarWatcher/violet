@@ -1,12 +1,11 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include "fixtures/TestSiteFixture.hpp"
+#include "fixtures/TestSites.hpp"
 
-TEST_CASE_PERSISTENT_FIXTURE(
-    tests::MonolithRealPrefix,
-    "Verify abspath on root node (real prefix)"
-) {
-    auto data = getDebug("abspath.html");
+TEST_CASE("Verify abspath on root node (real prefix)") {
+    const auto& testSite = tests::PrefixedTestMonolith();
+    auto data = testSite.getDebug("abspath.html");
 
     std::unordered_map<std::string, std::string> expected = {
         {"abspath-1", "/prefix"},
@@ -26,11 +25,9 @@ TEST_CASE_PERSISTENT_FIXTURE(
     }
 }
 
-TEST_CASE_PERSISTENT_FIXTURE(
-    tests::MonolithRealPrefix,
-    "Verify abspath on nested node (real prefix)"
-) {
-    auto data = getDebug("misc/nested/abspath.html");
+TEST_CASE("Verify abspath on nested node (real prefix)") {
+    const auto& testSite = tests::PrefixedTestMonolith();
+    auto data = testSite.getDebug("misc/nested/abspath.html");
 
     std::unordered_map<std::string, std::string> expected = {
         {"abspath-1", "/prefix"},

@@ -1,12 +1,14 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include "fixtures/TestSiteFixture.hpp"
+#include "fixtures/TestSites.hpp"
 
-TEST_CASE_PERSISTENT_FIXTURE(
-    (tests::TestSiteFixture<tests::SiteVariant::TestMonolith, true>),
+TEST_CASE(
     "Test loadPage path handling"
 ) {
-    auto data = getDebug("stdlib/loadPage.html");
+    const auto& testSite = tests::DefaultTestMonolith();
+
+    auto data = testSite.getDebug("stdlib/loadPage.html");
     REQUIRE(data.size() == 4);
 
     REQUIRE(

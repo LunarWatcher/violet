@@ -1,13 +1,14 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include "fixtures/TestSiteFixture.hpp"
+#include "fixtures/TestSites.hpp"
 #include "violet/data/git/GitVersion.hpp"
 
-TEST_CASE_PERSISTENT_FIXTURE(
-    tests::MonolithRealPrefix,
+TEST_CASE(
     "Verify that assets with templates in themes are parsed as templates"
 ) {
-    auto p = getBuildFile("assets/_default_page.js");
+    const auto& testSite = tests::PrefixedTestMonolith();
+    auto p = testSite.getBuildFile("assets/_default_page.js");
     INFO("Trying to load " << p.string());
     std::ifstream f(p);
 

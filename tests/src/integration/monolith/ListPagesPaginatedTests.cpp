@@ -3,12 +3,14 @@
 #include <nlohmann/json.hpp>
 
 #include "fixtures/TestSiteFixture.hpp"
+#include "fixtures/TestSites.hpp"
 
-TEST_CASE_PERSISTENT_FIXTURE(
-    (tests::TestSiteFixture<tests::SiteVariant::TestMonolith, true>),
+TEST_CASE(
     "Test listPagesPaginated's sort methods"
 ) {
-    auto debug = getDebug("listpagespaginatedtests.html");
+    const auto& testSite = tests::DefaultTestMonolith();
+    
+    auto debug = testSite.getDebug("listpagespaginatedtests.html");
     REQUIRE(debug.size() == 9);
 
     std::unordered_map<std::string, int64_t> created {

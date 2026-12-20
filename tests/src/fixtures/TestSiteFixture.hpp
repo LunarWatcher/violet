@@ -73,7 +73,9 @@ struct TestSiteFixture : public DebugMarkerFixture {
         auto result = violet::SiteGenerator::loadWorkspace(
             opts
         );
-        REQUIRE(result.has_value());
+        if (!result.has_value()) {
+            throw std::runtime_error("Failed to initialize test site");
+        }
 
         this->gen = *result;
 
@@ -81,6 +83,8 @@ struct TestSiteFixture : public DebugMarkerFixture {
             generateWithAsserts();
         }
     }
+    TestSiteFixture(const TestSiteFixture&) = delete;
+    TestSiteFixture(TestSiteFixture&&) = delete;
 
     virtual ~TestSiteFixture() = default;
 
@@ -119,7 +123,5 @@ struct TestSiteFixture : public DebugMarkerFixture {
         return BuildDir.string();
     }
 };
-
-using MonolithRealPrefix = tests::TestSiteFixture<tests::SiteVariant::TestMonolith, true, "/prefix", "pages-prefix">;
 
 }

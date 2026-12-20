@@ -1,13 +1,14 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include "fixtures/TestSiteFixture.hpp"
+#include "fixtures/TestSites.hpp"
 
-TEST_CASE_PERSISTENT_FIXTURE(
-    (tests::TestSiteFixture<tests::SiteVariant::TestMonolith, true>),
+TEST_CASE(
     "Verify that listPages on monolith/treePages doesn't expose README.md when index.md is present"
 ) {
+    const auto& testSite = tests::DefaultTestMonolith();
     SECTION("Verify raw listPages output") {
-        auto data = getDebug("treePages/index.html");
+        auto data = testSite.getDebug("treePages/index.html");
         REQUIRE(data.contains("listPages"));
 
         // I do not like having to hard-code a string this long here, but it work shaped
@@ -19,11 +20,12 @@ TEST_CASE_PERSISTENT_FIXTURE(
     }
 }
 
-TEST_CASE_PERSISTENT_FIXTURE(
-    (tests::TestSiteFixture<tests::SiteVariant::TestMonolith, true>),
+TEST_CASE(
     "Verify listPages path handling"
 ) {
-    auto data = getDebug("stdlib/listPages-up.html");
+    const auto& testSite = tests::DefaultTestMonolith();
+
+    auto data = testSite.getDebug("stdlib/listPages-up.html");
 
     REQUIRE(data.size() == 3);
 

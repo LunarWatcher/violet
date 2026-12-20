@@ -1,13 +1,14 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include "fixtures/TestSiteFixture.hpp"
+#include "fixtures/TestSites.hpp"
 
-TEST_CASE_PERSISTENT_FIXTURE(
-    (tests::TestSiteFixture<tests::SiteVariant::TestMonolith, true>),
+TEST_CASE(
     "Verify that TreePages doesn't expose README.md when index.md is present"
 ) {
+    const auto& testSite = tests::DefaultTestMonolith();
     SECTION("Verify raw treePages output") {
-        auto data = getDebug("treePages/index.html");
+        auto data = testSite.getDebug("treePages/index.html");
         REQUIRE(data.contains("treePages"));
 
         // I do not like having to hard-code a string this long here, but it work shaped
@@ -19,7 +20,7 @@ TEST_CASE_PERSISTENT_FIXTURE(
     }
     SECTION("Verify rendered treePages/folder/index.html output") {
         // We expect this to be the index
-        auto data = getDebug("treePages/folder/index.html");
+        auto data = testSite.getDebug("treePages/folder/index.html");
         REQUIRE(data.contains("page"));
         REQUIRE(data.at("page") == "index");
     }
