@@ -57,7 +57,10 @@ You'll see:
 
 > [!warning]
 >
-> Please note the use of the word "block"; a block is classified as anything that can be identified as a continuous block of HTML, potentially with empty lines within them. Same goes for templates. This is considered an HTML block:
+> Please note the use of the word "block".
+> A block is defined roughly as "any continuous group of lines each of which either (a) starts with something that looks like an HTML tag, (b) is indented, or (c) is empty".
+> Same goes for templates.
+> This is considered an HTML block:
 > ```markdown
 > <div>
 >   **content**
