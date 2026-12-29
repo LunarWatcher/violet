@@ -69,6 +69,8 @@ This is considered an HTML block:
 > </div>
 > ```
 
+and is rendered as
+
 > <div>
 >   **content**
 > </div>
