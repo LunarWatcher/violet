@@ -79,6 +79,21 @@ You'll see:
 > > <p>content</p>
 > > </div>
 >
+> Note that, while this is planned to change in a future release (see [issue #59](https://codeberg.org/LunarWatcher/violet/issues/59)), the `-->` at the and of a comment is *not* identified as HTML (unless indented):
+>
+> ```markdown
+> <!-- Content
+>   Content
+> -->
+> ```
+> produces the following (invalid) HTML:
+>
+> > ```html
+> > <!-- Content
+> >   Content
+> > <p>--></p>
+> > ```
+>
 > If there is no indent and no HTML indicators, the block breaks. This is a raw HTML block, followed by a markdown paragraph, followed by a raw HTML block
 > ```markdown
 > <div>
