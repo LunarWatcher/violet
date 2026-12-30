@@ -7,7 +7,7 @@ bool violet::Markdown::parseHtmlComment(
     DocumentContext&
 ) {
     thread_local std::array<char, 2> trailBuff;
-    prepareStream(in, out, false);
+    prepareStream(in, out, true);
     if (in.peek() != '<' && in.peek() != '!') {
         [[unlikely]]
         throw std::runtime_error(
