@@ -57,37 +57,64 @@ You'll see:
 
 > [!warning]
 >
-> Please note the use of the word "block"; a block is classified as anything that can be identified as a continuous block of HTML, potentially with empty lines within them. Same goes for templates. This is considered an HTML block:
+> Please note the use of the word "block".
+> A block is defined roughly as "any continuous group of lines each of which either (a) starts with something that looks like an HTML tag, (b) is indented, or (c) is empty".
+> Same goes for templates.
+
+This is considered an HTML block:
+
 > ```markdown
 > <div>
 >   **content**
 > </div>
 > ```
-> > <div>
-> >   **content**
-> > </div>
-> The content is not explicitly HTML, but the indent identifies it as part of the block. Similarly, sequential lines of HTML are all considered one block even if there is no indent:
+
+and is rendered as
+
+> <div>
+>   **content**
+> </div>
+
+The content is not explicitly HTML, but the indent identifies it as part of the block. Similarly, sequential lines of HTML are all considered one block even if there is no indent:
+
 > ```markdown
 > <div>
 > <p>content</p>
 > </div>
 > ```
-> > <div>
-> > <p>content</p>
-> > </div>
->
-> If there is no indent and no HTML indicators, the block breaks. This is a raw HTML block, followed by a markdown paragraph, followed by a raw HTML block
+
+> <div>
+> <p>content</p>
+> </div>
+
+Note that, while this is planned to change in a future release (see [issue #59](https://codeberg.org/LunarWatcher/violet/issues/59)), the `-->` at the and of a comment is *not* identified as HTML (unless indented):
+
+```markdown
+<!-- Content
+  Content
+-->
+```
+produces the following (invalid) HTML:
+
+> ```html
+> <!-- Content
+>   Content
+> <p>--></p>
+> ```
+
+If there is no indent and no HTML indicators, the block breaks. This is a raw HTML block, followed by a markdown paragraph, followed by a raw HTML block:
+
 > ```markdown
 > <div>
 > **content**
 > </div>
 > ```
-> 
-> > <div>
-> > **content**
-> > </div>
->
-> This makes Violet's HTML and template identification very context-dependent, and you can use this to break out of HTML parsing to add fancy syntax without breaking markdown parsing - and without markdown parsing being too aggressively in the way.
+
+> <div>
+> **content**
+> </div>
+
+This makes Violet's HTML and template identification very context-dependent, and you can use this to break out of HTML parsing to add fancy syntax without breaking markdown parsing - and without markdown parsing being too aggressively in the way.
 
 #### Inline templates and HTML
 
