@@ -1,4 +1,5 @@
 #include "violet/parsing/Markdown.hpp"
+#include "parsing/markdown/fixture/MarkdownFixture.hpp"
 #include <catch2/catch_test_macros.hpp>
 
 TEST_CASE("Templates should be left as-is") {
@@ -98,4 +99,17 @@ TEST_CASE("HTML should be left alone") {
             expected
         );
     }
+}
+
+TEST_CASE_METHOD(tests::MarkdownFixture, "Markdown links should not be identified") {
+    REQUIRE(
+        render(R"(<invalid>Text
+  [markdown link][ref]
+</invalid>)")
+        ==
+        R"(
+<invalid>Text
+  [markdown link][ref]
+</invalid>)"
+    );
 }
