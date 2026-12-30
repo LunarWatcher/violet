@@ -102,4 +102,28 @@ comment
             )
         );
     }
+    SECTION("HTML comments inside an HTML block should be consumed") {
+        REQUIRE(
+            render(R"(
+<p>Test <!-- comment 2 --></p>
+<!-- comment -->
+<p>More rawr x3</p>)")
+            ==
+            "\n"
+            + paragraph("Test ")
+            + "\n"
+            + "\n" // the \n on the line is still inserted
+            + paragraph("More rawr x3")
+        );
+        REQUIRE(
+            render(R"(
+<p>Test</p><!-- trailing comment --><p>More rawr x3</p>
+)") // Loadbearing newline (intentionally skipped in thet last test for better coverage maybe)
+            ==
+            "\n"
+            + paragraph("Test")
+            + paragraph("More rawr x3")
+            + "\n"
+        );
+    }
 }

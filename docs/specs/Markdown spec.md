@@ -103,7 +103,7 @@ This makes Violet's HTML and template identification very context-dependent, and
 
 #### HTML comments
 
-HTML comments are an exception to the above. If an HTML comment is identified, it's handled specially by violet's markdown parser.
+Standalone HTML comments are an exception to the above. If an HTML comment is identified, it's handled specially by violet's markdown parser.
 
 HTML comments are skipped outright, and are not part of the rendered output. HTML comments have some additional quirks in relation to paragraphs. For context, this is one paragraph:
 

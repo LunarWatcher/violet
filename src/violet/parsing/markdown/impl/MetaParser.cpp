@@ -8,13 +8,26 @@ namespace violet {
 void Markdown::parseTemplate(
     std::stringstream& in,
     DOMTree* out,
-    DocumentContext&
+    DocumentContext& ctx
 ) {
     prepareStream(in, out, true);
     std::stringstream ss;
     ss << "\n";
     char ch;
     while (in >> std::noskipws >> ch) {
+        // Inside raw HTML blocks, we still try to identify HTML comments
+        if (ch == '<' && in.peek() == '!' && parseHtmlComment(in, out, ctx)) {
+            // Force `\n`s consumed by parseHtmlComment into the raw HTML
+            in.seekg(size_t(in.tellg()) - 1);
+            if (in.tellg() > 0 && in.get() == '\n') {
+                ss << "\n";
+            }
+            // Prevent breaking the block into two if a comment is involved
+            if (!prepareStream(in, out, false)) {
+                break;
+            }
+            continue;
+        }
         ss << ch;
         if (ch == '\n') {
             LockStreamPos lock(in);
