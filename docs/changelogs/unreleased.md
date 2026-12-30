@@ -5,6 +5,11 @@
     "hidden": true
 }
 ---
+    
+## Added
+
+* HTML comments are now specially processed by the markdown parser
+  * The main side-effect of this is that HTML comments are now treated as special markdown syntax rather than raw HTML. This means that comments in markdown are no longer part of the rendered page
 
 ## Changed
 
@@ -18,4 +23,7 @@
   * TL;DR: given two posts where the title of post A sorts before the title of post B, but post B has a date and post A does not, post B will now always sort before post A.
 
     Prior to this change, titles took priority over dates when a post was missing a title.
-
+* Build: All FetchContent deps now use GitHub instead of Codeberg
+  * I would very much like and prefer using codeberg as much as possible, but after getting 504s while trying to download iris from a machine without a cache, I don't think Codeberg is stable enough to be used as a dependency source.
+  * This may be reverted if stability can be better ensured, but until such a time, I have to prioritize violet being able to build
+  

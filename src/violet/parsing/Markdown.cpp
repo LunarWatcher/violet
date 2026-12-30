@@ -140,10 +140,12 @@ Markdown::NodeType Markdown::resolveMajorMode(
         }
         if (in.peek() == '<') {
             auto count = in.readsome(longerFragmentCheck.data(), longerFragmentCheck.size());
-            if (count < 8) {
+            std::string_view content(longerFragmentCheck.data(), count);
+            if (content.size() >= 4 && content.starts_with("<!--")) {
+                mode = NodeType::HtmlComment;
+            } else if (count < 8) {
                 mode = NodeType::Template;
             } else {
-                std::string_view content(longerFragmentCheck.data(), count);
 
                 if (content.starts_with("<http://") || (count == 9 && content.starts_with("<https://"))) {
                     mode = NodeType::Paragraph;
@@ -691,6 +693,9 @@ bool Markdown::nextMajorMode(
     } break;
     case NodeType::BlockEnd:
         return false;
+    case NodeType::HtmlComment: {
+        parseHtmlComment(in, tree, context);
+    } break;
     default:
         throw std::runtime_error(
             "Unresolved or unimplemented major mode"

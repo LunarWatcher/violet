@@ -1,3 +1,4 @@
+#include "violet/exceptions/SyntaxError.hpp"
 #include "violet/parsing/Escaping.hpp"
 #include "violet/parsing/markdown/DocumentContext.hpp"
 #include "violet/parsing/markdown/ParseAPI.hpp"
@@ -175,6 +176,11 @@ void Markdown::parseParagraphContent(
                 break;
             }
         } else if (ch == '<') {
+            if (in.peek() == '!') {
+                if (parseHtmlComment(in, out, context)) {
+                    continue;
+                }
+            }
             LockStreamPos lock(in);
             auto count = in.readsome(angleBracketLinkBuff.data(), angleBracketLinkBuff.size());
             if (count < 0) {

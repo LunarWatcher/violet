@@ -53,6 +53,7 @@ set(VIOLET_SRCS
 
     violet/parsing/markdown/DocumentContext.cpp
     violet/parsing/markdown/impl/CodeParsing.cpp
+    violet/parsing/markdown/impl/HTMLCommentParser.cpp
     violet/parsing/markdown/impl/MetaParser.cpp
     violet/parsing/markdown/impl/ParagraphParsing.cpp
     violet/parsing/markdown/impl/ParserCore.cpp

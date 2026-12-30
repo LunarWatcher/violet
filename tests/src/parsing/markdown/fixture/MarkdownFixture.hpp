@@ -5,6 +5,8 @@
 #include "violet/parsing/Escaping.hpp"
 #include "violet/parsing/LinkTranslate.hpp"
 #include "violet/parsing/Markdown.hpp"
+#include "violet/parsing/markdown/DOMTree.hpp"
+#include "violet/parsing/markdown/ParseAPI.hpp"
 #include <string>
 #include <format>
 #include <sstream>
@@ -80,6 +82,14 @@ struct MarkdownFixture {
     std::string bold(const std::string& content) {
         return std::format("<strong>{}</strong>", content);
     }
+
+    std::string blockquote(
+        const std::string& content
+    ) {
+        return std::format(
+            "<blockquote>{}</blockquote>", content
+        );
+    }
     
     std::string footnotes(
         const std::vector<Footnote>& fns,
@@ -147,6 +157,16 @@ struct MarkdownFixture {
             ),
             config
         );
+    }
+
+    violet::Markdown::NodeType identifyMajorMode(
+        const std::string& nextBytes,
+        bool bulletBoundaries = false
+    ) {
+        std::stringstream ss;
+        ss << nextBytes;
+        violet::Markdown::DOMTree root(violet::Markdown::NodeType::DocumentRoot);
+        return violet::Markdown::resolveMajorMode(ss, &root, bulletBoundaries);
     }
 };
 

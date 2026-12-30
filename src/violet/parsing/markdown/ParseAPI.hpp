@@ -129,4 +129,10 @@ extern void parseStrike(
     DocumentContext& context
 );
 
+extern bool parseHtmlComment(
+    std::stringstream& in,
+    DOMTree* out,
+    DocumentContext& context
+);
+
 }

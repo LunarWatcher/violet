@@ -16,6 +16,8 @@ enum class NodeType {
     // these, so the parser does not need to care about the distinction between the two. Neither of them can be wrapped
     // in HTML, and that's all we need to care about.
     Template = 3,
+    // Separate mode for block-level HTML comments
+    HtmlComment = 4,
 
     // Root nodes
     Paragraph = 10,

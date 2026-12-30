@@ -36,6 +36,7 @@ add_executable(tests
     src/parsing/markdown/ChecklistTests.cpp
     src/parsing/markdown/EscapingTests.cpp
     src/parsing/markdown/FootnoteTests.cpp
+    src/parsing/markdown/HTMLCommentTests.cpp
     src/parsing/markdown/HorizontalRuleTests.cpp
     src/parsing/markdown/IDifyTests.cpp
     src/parsing/markdown/ImageTests.cpp

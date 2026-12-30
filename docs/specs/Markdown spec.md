@@ -58,7 +58,7 @@ You'll see:
 > [!warning]
 >
 > Please note the use of the word "block".
-> A block is defined roughly as "any continuous group of lines each of which either (a) starts with something that looks like an HTML tag, (b) is indented, or (c) is empty".
+> A block is defined roughly as any continuous group of lines each of which either (a) starts with something that looks like an HTML tag, (b) is indented, provided a previous line was an HTML block. Empty lines are not considered enough to break up a block.
 > Same goes for templates.
 
 This is considered an HTML block:
@@ -87,21 +87,6 @@ The content is not explicitly HTML, but the indent identifies it as part of the 
 > <p>content</p>
 > </div>
 
-Note that, while this is planned to change in a future release (see [issue #59](https://codeberg.org/LunarWatcher/violet/issues/59)), the `-->` at the and of a comment is *not* identified as HTML (unless indented):
-
-```markdown
-<!-- Content
-  Content
--->
-```
-produces the following (invalid) HTML:
-
-> ```html
-> <!-- Content
->   Content
-> <p>--></p>
-> ```
-
 If there is no indent and no HTML indicators, the block breaks. This is a raw HTML block, followed by a markdown paragraph, followed by a raw HTML block:
 
 > ```markdown
@@ -116,11 +101,39 @@ If there is no indent and no HTML indicators, the block breaks. This is a raw HT
 
 This makes Violet's HTML and template identification very context-dependent, and you can use this to break out of HTML parsing to add fancy syntax without breaking markdown parsing - and without markdown parsing being too aggressively in the way.
 
+#### HTML comments
+
+HTML comments are an exception to the above. If an HTML comment is identified, it's handled specially by violet's markdown parser.
+
+HTML comments are skipped outright, and are not part of the rendered output. HTML comments have some additional quirks in relation to paragraphs. For context, this is one paragraph:
+
+```markdown
+line 1
+line 2
+```
+> line 1
+> line 2
+
+While this is two:
+
+```markdown
+line 1
+<!-- -->
+line 2
+```
+> line 1
+> <!-- -->
+> line 2
+
+> [!warning]
+>
+> While these comments technically support trailing content, meaning content after the `-->` on the same line, this is generally discouraged, as it has a lot of edge-cases. This will be improved in the future, but until then, letting comments be standalone is strongly recommended.
+
 #### Inline templates and HTML
 
 Inline templates and HTML, that means HTML and templates within a paragraph, are handled somewhat differently.
 
-* HTML is not handled separately. Paragraphs with HTML inside are subject to markdown parsing. This means that any markdown elements need to be escaped if you mix HTML inside a paragraph, and then mix markdown characters illegally within parts of it.
+* HTML is not handled separately (except comments). Paragraphs with HTML inside are subject to markdown parsing. This means that any markdown elements need to be escaped if you mix HTML inside a paragraph, and then mix markdown characters illegally within parts of it.
 * Templates are identified and inserted literally. Text inside `{{ templates }}` or `{% templates %}` are inserted literally, so content inside skips markdown parsing
 
 Inline HTML may be skipped in the future, and this will be denoted as a breaking change in the changelog. However, this will require an HTML parser that violet does not currently have.
